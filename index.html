@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-R-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canadian Mortgage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <h1>Canadian Mortgage Calculator</h1>
+        <p>With CMHC & Semi-Annual Compounding</p>
+
+        <form id="mortgage-form">
+            <div class="form-group">
+                <label for="purchasePrice">Purchase Price ($)</label>
+                <input type="number" id="purchasePrice" value="500000" required>
+            </div>
+
+            <div class="form-group-inline">
+                <div class="form-group">
+                    <label for="downPaymentPercent">Down Payment (%)</label>
+                    <input type="number" id="downPaymentPercent" value="10" step="0.1" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="downPaymentAmount">Down Payment ($)</label>
+                    <input type="number" id="downPaymentAmount" value="50000" step="100" min="0">
+                </div>
+            </div>
+            <div id="min-down-payment-note" class="note"></div>
+
+            <hr>
+
+            <div class="form-group">
+                <label for="mortgageTerm">Mortgage Term</label>
+                <select id="mortgageTerm">
+                    <option value="1">1-Year Fixed</option>
+                    <option value="2">2-Year Fixed</option>
+                    <option value="3">3-Year Fixed</option>
+                    <option value="5" selected>5-Year Fixed</option>
+                </select>
+                <p class="note">Your term determines your interest rate. Your *payment* is calculated on the *amortization period*.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="interestRate">Annual Interest Rate (%)</label>
+                <input type="number" id="interestRate" value="4.99" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amortizationPeriod">Amortization Period</label>
+                <select id="amortizationPeriod">
+                    <option value="25">25 Years</option>
+                    <option value="30">30 Years</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="province">Province (for CMHC Premium Tax)</label>
+                <select id="province">
+                    <option value="ON" selected>Ontario</option>
+                    <option value="QC">Quebec</option>
+                    <option value="SK">Saskatchewan</option>
+                    <option value="OTHER">Other Provinces (No PST)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="calculateBtn">Calculate</button>
+        </form>
+
+        <div id="results-container" class="hidden">
+            <h2>Your Mortgage Summary</h2>
+            <div class="result-item">
+                <span>Monthly Payment:</span>
+                <strong id="monthlyPayment">$0.00</strong>
+            </div>
+
+            <hr>
+
+            <h3>Breakdown</h3>
+            <div class="result-item">
+                <span>Base Loan Amount:</span>
+                <span id="baseLoan">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span>CMHC Insurance Premium:</span>
+                <span id="cmhcPremium">$0.00</span>
+            </div>
+            <div class="result-item">
+                <strong>Total Mortgage:</strong>
+                <strong id="totalMortgage">$0.00</strong>
+            </div>
+            <div class="result-item">
+                <span>Total Interest Paid:</span>
+                <span id="totalInterest">$0.00</span>
+            </div>
+
+            <div id="closing-cost-note" class="note hidden">
+                <strong>Closing Cost:</strong> You must pay $<span id="cmhcPst">0.00</span> in PST on your CMHC premium. This is paid upfront and not added to the mortgage.
+            </div>
+
+            <div id="general-notes" class="note"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
